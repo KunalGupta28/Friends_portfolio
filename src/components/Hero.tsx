@@ -10,7 +10,7 @@ export function Hero() {
       <div className="container">
         <div className="hero-grid">
           <div>
-            <div className="hero-status">
+            <div className="hero-status neu-raised-sm">
               <span className="status-dot" aria-hidden="true" />
               <span>MBA Candidate · Lovely Professional University</span>
             </div>
@@ -38,15 +38,15 @@ export function Hero() {
             </div>
 
             <div className="hero-meta">
-              <span className="hero-meta-item">
+              <span className="hero-meta-item neu-raised-sm">
                 <MapPin size={15} />
                 {profile.location}
               </span>
-              <span className="hero-meta-item">
+              <span className="hero-meta-item neu-raised-sm">
                 <Mail size={15} />
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>
               </span>
-              <span className="hero-meta-item">
+              <span className="hero-meta-item neu-raised-sm">
                 <LinkedInIcon size={15} />
                 <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">
                   LinkedIn Profile
@@ -55,8 +55,8 @@ export function Hero() {
             </div>
           </div>
 
-          <aside className="portrait-card" aria-label="Profile card">
-            <div className="portrait-frame">
+          <aside className="portrait-card glass" aria-label="Profile card">
+            <div className="portrait-frame neu-inset">
               <picture>
                 <source srcSet={profile.photo.webp} type="image/webp" />
                 <img
@@ -82,7 +82,7 @@ export function Hero() {
 
         <div className="highlights-strip" aria-label="Selected CV highlights">
           {profile.highlights.map((item) => (
-            <div key={item.label} className="highlight-card">
+            <div key={item.label} className="highlight-card glass">
               <div className="highlight-value">{item.value}</div>
               <div className="highlight-label">{item.label}</div>
               <div className="highlight-detail">{item.detail}</div>

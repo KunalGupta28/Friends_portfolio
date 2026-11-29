@@ -73,7 +73,7 @@ export function Projects() {
 
         <div className="projects-stack">
           {featuredProject && (
-            <article className="project-card is-featured">
+            <article className="project-card glass is-featured">
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
                 <div className="project-meta-row">
                   <span className="project-category">
@@ -89,7 +89,7 @@ export function Projects() {
 
                 <div className="skill-tags">
                   {featuredProject.tags.map((tag) => (
-                    <span key={tag} className="pill-tag">
+                    <span key={tag} className="pill-tag neu-raised-sm">
                       {tag}
                     </span>
                   ))}
@@ -108,9 +108,11 @@ export function Projects() {
                 </div>
               </div>
 
-              <div className="project-metric-box">
+              <div className="project-metric-box neu-inset">
                 {featuredProject.highlightMetric && (
-                  <span className="project-metric-pill">{featuredProject.highlightMetric}</span>
+                  <span className="project-metric-pill neu-raised-sm">
+                    {featuredProject.highlightMetric}
+                  </span>
                 )}
                 <ul className="project-bullets">
                   {featuredProject.bullets.map((bullet) => (
@@ -123,7 +125,7 @@ export function Projects() {
 
           <div className="projects-secondary-grid">
             {secondaryProjects.map((project) => (
-              <article key={project.id} className="project-card">
+              <article key={project.id} className="project-card glass">
                 <div className="project-meta-row">
                   <span className="project-category">{project.category}</span>
                   <span className="project-date">
@@ -134,14 +136,14 @@ export function Projects() {
                 <h3 className="project-title">{project.title}</h3>
 
                 {project.highlightMetric && (
-                  <span className="project-metric-pill">{project.highlightMetric}</span>
+                  <span className="project-metric-pill neu-raised-sm">{project.highlightMetric}</span>
                 )}
 
                 <p className="project-desc">{project.shortDescription}</p>
 
                 <div className="skill-tags">
                   {project.tags.map((tag) => (
-                    <span key={tag} className="pill-tag">
+                    <span key={tag} className="pill-tag neu-raised-sm">
                       {tag}
                     </span>
                   ))}
@@ -174,7 +176,7 @@ export function Projects() {
             if (e.target === e.currentTarget) setSelectedProject(null);
           }}
         >
-          <div className="modal-dialog">
+          <div className="modal-dialog glass">
             <div className="modal-header">
               <div>
                 <span className="project-category">{selectedProject.category}</span>
@@ -188,7 +190,7 @@ export function Projects() {
 
               <button
                 type="button"
-                className="icon-btn"
+                className="icon-btn neu-raised neu-interactive"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
               >
@@ -197,7 +199,7 @@ export function Projects() {
             </div>
 
             {selectedProject.highlightMetric && (
-              <span className="project-metric-pill">{selectedProject.highlightMetric}</span>
+              <span className="project-metric-pill neu-raised-sm">{selectedProject.highlightMetric}</span>
             )}
 
             <p className="project-desc">{selectedProject.shortDescription}</p>
@@ -215,7 +217,7 @@ export function Projects() {
 
             <div className="skill-tags">
               {selectedProject.tags.map((tag) => (
-                <span key={tag} className="pill-tag">
+                <span key={tag} className="pill-tag neu-raised-sm">
                   {tag}
                 </span>
               ))}

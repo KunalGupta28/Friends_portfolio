@@ -55,9 +55,9 @@ export function Contact() {
 
         <div className="contact-grid">
           <div className="contact-cards">
-            <div className="contact-item">
+            <div className="contact-item glass">
               <div className="contact-item-left">
-                <span className="contact-icon" aria-hidden="true">
+                <span className="contact-icon neu-raised-sm" aria-hidden="true">
                   <Mail size={18} />
                 </span>
                 <div>
@@ -82,10 +82,10 @@ export function Contact() {
               href={profile.linkedinUrl}
               target="_blank"
               rel="noreferrer"
-              className="contact-item"
+              className="contact-item glass"
             >
               <div className="contact-item-left">
-                <span className="contact-icon" aria-hidden="true">
+                <span className="contact-icon neu-raised-sm" aria-hidden="true">
                   <LinkedInIcon size={18} />
                 </span>
                 <div>
@@ -96,9 +96,9 @@ export function Contact() {
               <ExternalLink size={16} color="var(--text-muted)" />
             </a>
 
-            <a href={`tel:${profile.mobile}`} className="contact-item">
+            <a href={`tel:${profile.mobile}`} className="contact-item glass">
               <div className="contact-item-left">
-                <span className="contact-icon" aria-hidden="true">
+                <span className="contact-icon neu-raised-sm" aria-hidden="true">
                   <Phone size={18} />
                 </span>
                 <div>
@@ -106,12 +106,12 @@ export function Contact() {
                   <div className="contact-value">{profile.mobile}</div>
                 </div>
               </div>
-              <span className="pill-tag">{profile.location}</span>
+              <span className="pill-tag neu-raised-sm">{profile.location}</span>
             </a>
 
-            <div className="contact-item">
+            <div className="contact-item glass">
               <div className="contact-item-left">
-                <span className="contact-icon" aria-hidden="true">
+                <span className="contact-icon neu-raised-sm" aria-hidden="true">
                   <MapPin size={18} />
                 </span>
                 <div>
@@ -130,7 +130,7 @@ export function Contact() {
             </div>
           </div>
 
-          <form className="contact-panel" onSubmit={handleComposeSubmit}>
+          <form className="contact-panel glass" onSubmit={handleComposeSubmit}>
             <div>
               <h3 className="contact-panel-title">Send a Note</h3>
               <p className="project-desc" style={{ marginTop: '0.25rem' }}>
@@ -147,7 +147,7 @@ export function Contact() {
                   id="contact-name"
                   type="text"
                   required
-                  className="field-input"
+                  className="field-input neu-inset"
                   placeholder="Your full name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -162,7 +162,7 @@ export function Contact() {
                   id="contact-email"
                   type="email"
                   required
-                  className="field-input"
+                  className="field-input neu-inset"
                   placeholder="name@company.com"
                   value={senderEmail}
                   onChange={(e) => setSenderEmail(e.target.value)}
@@ -177,7 +177,7 @@ export function Contact() {
               <input
                 id="contact-subject"
                 type="text"
-                className="field-input"
+                className="field-input neu-inset"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
               />
@@ -190,7 +190,7 @@ export function Contact() {
               <textarea
                 id="contact-message"
                 required
-                className="field-textarea"
+                className="field-textarea neu-inset"
                 placeholder="Share role details, internship inquiry, or collaboration context..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}

@@ -57,7 +57,7 @@ export function Header({ activeSection, theme, onToggleTheme }: HeaderProps) {
         <div className="header-actions">
           <button
             type="button"
-            className="icon-btn"
+            className="icon-btn neu-raised neu-interactive"
             onClick={onToggleTheme}
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
             title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
@@ -76,7 +76,7 @@ export function Header({ activeSection, theme, onToggleTheme }: HeaderProps) {
 
           <button
             type="button"
-            className="icon-btn mobile-menu-btn"
+            className="icon-btn neu-raised neu-interactive mobile-menu-btn"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -93,7 +93,7 @@ export function Header({ activeSection, theme, onToggleTheme }: HeaderProps) {
               <a
                 key={link.id}
                 href={`#${link.id}`}
-                className={`mobile-nav-link ${activeSection === link.id ? 'is-active' : ''}`}
+                className={`mobile-nav-link neu-raised neu-interactive ${activeSection === link.id ? 'is-active' : ''}`}
                 onClick={() => setMobileOpen(false)}
               >
                 <span>{link.label}</span>

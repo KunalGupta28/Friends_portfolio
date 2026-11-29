@@ -31,14 +31,14 @@ export function About() {
 
             <div className="skill-tags" style={{ paddingTop: 'var(--space-2)' }}>
               {profile.summary.focusPillars.map((pillar) => (
-                <span key={pillar} className="pill-tag">
+                <span key={pillar} className="pill-tag neu-raised-sm">
                   {pillar}
                 </span>
               ))}
             </div>
           </div>
 
-          <aside className="about-aside" aria-label="Profile snapshot">
+          <aside className="about-aside glass" aria-label="Profile snapshot">
             <h3 className="about-aside-title">At a Glance</h3>
             <ul className="fact-list">
               <li className="fact-row">

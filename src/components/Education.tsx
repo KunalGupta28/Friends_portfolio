@@ -28,7 +28,7 @@ export function Education() {
             <h3 className="sub-block-title">Academic Qualifications</h3>
             <div className="edu-timeline">
               {portfolioData.education.map((edu) => (
-                <article key={edu.id} className="edu-card">
+                <article key={edu.id} className="edu-card glass">
                   <div className="edu-top">
                     <h4 className="edu-degree">
                       <GraduationCap
@@ -46,7 +46,7 @@ export function Education() {
                   </div>
                   <p className="edu-school">{edu.institution}</p>
                   <p className="edu-note">{edu.note}</p>
-                  {edu.score && <span className="edu-score">Score: {edu.score}</span>}
+                  {edu.score && <span className="edu-score neu-raised-sm">Score: {edu.score}</span>}
                 </article>
               ))}
             </div>
@@ -56,9 +56,9 @@ export function Education() {
             <h3 className="sub-block-title">Achievements &amp; Honors</h3>
             <div className="achievement-list">
               {portfolioData.achievements.map((item) => (
-                <article key={item.id} className="achievement-card">
+                <article key={item.id} className="achievement-card glass">
                   <div className="achievement-head">
-                    <span className="achievement-badge">
+                    <span className="achievement-badge neu-raised-sm">
                       <Trophy size={13} />
                       {item.badge}
                     </span>

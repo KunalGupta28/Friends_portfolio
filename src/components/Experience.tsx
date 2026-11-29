@@ -27,10 +27,10 @@ export function Experience() {
           <div>
             <h3 className="sub-block-title">Industry Exposure</h3>
             {portfolioData.experience.map((exp) => (
-              <article key={exp.id} className="exp-card">
+              <article key={exp.id} className="exp-card glass">
                 <div className="exp-head">
                   <div>
-                    <span className="pill-tag" style={{ marginBottom: '0.55rem' }}>
+                    <span className="pill-tag neu-raised-sm" style={{ marginBottom: '0.55rem' }}>
                       <Briefcase size={13} />
                       {exp.type}
                     </span>
@@ -48,7 +48,7 @@ export function Experience() {
 
                 <div className="skill-tags">
                   {exp.focusAreas.map((area) => (
-                    <span key={area} className="pill-tag">
+                    <span key={area} className="pill-tag neu-raised-sm">
                       {area}
                     </span>
                   ))}
@@ -61,7 +61,7 @@ export function Experience() {
             <h3 className="sub-block-title">Certifications</h3>
             <div className="cert-list" style={{ marginTop: 0 }}>
               {portfolioData.certifications.map((cert) => (
-                <article key={cert.id} className="cert-card-rich">
+                <article key={cert.id} className="cert-card-rich glass">
                   <div className="cert-card-top">
                     <h4 className="cert-title">{cert.title}</h4>
                     <span className="project-date">{cert.date}</span>
@@ -78,9 +78,9 @@ export function Experience() {
               ))}
             </div>
 
-            <article className="mba-note-card">
+            <article className="mba-note-card glass-subtle">
               <div className="skill-card-head">
-                <span className="skill-icon-wrap" aria-hidden="true">
+                <span className="skill-icon-wrap neu-raised-sm" aria-hidden="true">
                   <Compass size={18} />
                 </span>
                 <h4 className="skill-card-title" style={{ fontSize: 'var(--text-base)' }}>

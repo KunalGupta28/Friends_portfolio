@@ -33,9 +33,9 @@ export function Skills() {
           {portfolioData.skills.map((group) => {
             const Icon = iconMap[group.id as keyof typeof iconMap] ?? BarChart3;
             return (
-              <article key={group.id} className="skill-card">
+              <article key={group.id} className="skill-card glass">
                 <div className="skill-card-head">
-                  <span className="skill-icon-wrap" aria-hidden="true">
+                  <span className="skill-icon-wrap neu-raised-sm" aria-hidden="true">
                     <Icon size={20} />
                   </span>
                   <h3 className="skill-card-title">{group.title}</h3>
@@ -43,7 +43,7 @@ export function Skills() {
                 <p className="skill-card-sub">{group.subtitle}</p>
                 <div className="skill-tags">
                   {group.items.map((item) => (
-                    <span key={item} className="skill-tag">
+                    <span key={item} className="skill-tag neu-raised-sm">
                       {item}
                     </span>
                   ))}
