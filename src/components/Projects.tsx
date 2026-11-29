@@ -4,9 +4,13 @@ import { portfolioData, type ProjectItem } from '../data/portfolio';
 import { useReveal } from '../hooks/useReveal';
 
 function ProjectLinks({ project }: { project: ProjectItem }) {
+  if (!project.githubUrl && !project.liveUrl) {
+    return null;
+  }
+
   return (
     <div className="project-links">
-      {project.githubUrl ? (
+      {project.githubUrl && (
         <a
           href={project.githubUrl}
           target="_blank"
@@ -16,17 +20,9 @@ function ProjectLinks({ project }: { project: ProjectItem }) {
           <FolderGit2 size={14} />
           GitHub
         </a>
-      ) : (
-        <span
-          className="link-placeholder-chip"
-          title="Placeholder: add githubUrl in src/data/portfolio.ts"
-        >
-          <FolderGit2 size={13} />
-          GitHub (Placeholder)
-        </span>
       )}
 
-      {project.liveUrl ? (
+      {project.liveUrl && (
         <a
           href={project.liveUrl}
           target="_blank"
@@ -36,14 +32,6 @@ function ProjectLinks({ project }: { project: ProjectItem }) {
           <ExternalLink size={14} />
           Live Link
         </a>
-      ) : (
-        <span
-          className="link-placeholder-chip"
-          title="Placeholder: add liveUrl in src/data/portfolio.ts"
-        >
-          <ExternalLink size={13} />
-          Live Demo (Placeholder)
-        </span>
       )}
     </div>
   );
@@ -163,10 +151,10 @@ export function Projects() {
                   <ProjectLinks project={project} />
                   <button
                     type="button"
-                    className="btn btn-ghost btn-sm"
+                    className="btn btn-secondary btn-sm"
                     onClick={() => setSelectedProject(project)}
                   >
-                    Details
+                    View Case Study
                     <ArrowUpRight size={14} />
                   </button>
                 </div>
@@ -216,7 +204,7 @@ export function Projects() {
 
             <div>
               <h4 className="sub-block-title" style={{ marginBottom: '0.6rem' }}>
-                Key Outcomes &amp; Deliverables (CV)
+                Key Outcomes &amp; Deliverables
               </h4>
               <ul className="project-bullets">
                 {selectedProject.bullets.map((bullet) => (

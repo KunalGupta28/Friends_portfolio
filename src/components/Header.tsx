@@ -38,7 +38,7 @@ export function Header({ activeSection, theme, onToggleTheme }: HeaderProps) {
           </span>
           <span className="brand-text">
             <span className="brand-name">{profile.name}</span>
-            <span className="brand-role">MBA · Analytics &amp; Finance</span>
+            <span className="brand-role">{profile.headerRole}</span>
           </span>
         </a>
 

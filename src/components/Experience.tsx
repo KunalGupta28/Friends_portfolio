@@ -1,4 +1,4 @@
-import { Award, Briefcase, ExternalLink, GraduationCap } from 'lucide-react';
+import { Award, Briefcase, Compass } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { useReveal } from '../hooks/useReveal';
 
@@ -15,17 +15,17 @@ export function Experience() {
         <div className="section-header">
           <span className="eyebrow">
             <span className="eyebrow-num">04</span>
-            <span>Experience &amp; Credentials</span>
+            <span>Experience &amp; Certifications</span>
           </span>
-          <h2 className="section-title">Industry Exposure, Certifications &amp; Education</h2>
+          <h2 className="section-title">Industry Exposure &amp; Professional Development</h2>
           <p className="section-subtitle">
-            Professional development, technical certifications, and academic progression.
+            Corporate learning programs and certifications preparing me for financial consulting and strategy roles.
           </p>
         </div>
 
         <div className="credentials-grid">
           <div>
-            <h3 className="sub-block-title">Industry Exposure &amp; Development</h3>
+            <h3 className="sub-block-title">Industry Exposure</h3>
             {portfolioData.experience.map((exp) => (
               <article key={exp.id} className="exp-card">
                 <div className="exp-head">
@@ -55,74 +55,42 @@ export function Experience() {
                 </div>
               </article>
             ))}
-
-            <div className="cert-list">
-              <h3 className="sub-block-title" style={{ marginBottom: '0.25rem' }}>
-                Certifications
-              </h3>
-              {portfolioData.certifications.map((cert) => (
-                <article key={cert.id} className="cert-card">
-                  <div>
-                    <h4 className="cert-title">{cert.title}</h4>
-                    <p className="cert-meta">
-                      <Award size={12} style={{ display: 'inline', marginRight: '5px', verticalAlign: '-1px' }} />
-                      {cert.issuer} · {cert.date}
-                    </p>
-                  </div>
-
-                  {cert.credentialUrl ? (
-                    <a
-                      href={cert.credentialUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn-secondary btn-sm"
-                    >
-                      Verify
-                      <ExternalLink size={13} />
-                    </a>
-                  ) : (
-                    <span
-                      className="link-placeholder-chip"
-                      title="Placeholder: add credentialUrl in src/data/portfolio.ts"
-                    >
-                      Credential URL (Placeholder)
-                    </span>
-                  )}
-                </article>
-              ))}
-            </div>
           </div>
 
-          <div>
-            <h3 className="sub-block-title">Academic Timeline</h3>
-            <div className="edu-timeline">
-              {portfolioData.education.map((edu) => (
-                <article key={edu.id} className="edu-card">
-                  <div className="edu-top">
-                    <h4 className="edu-degree">
-                      <GraduationCap
-                        size={16}
-                        style={{ display: 'inline', marginRight: '6px', verticalAlign: '-2px', color: 'var(--accent-primary)' }}
-                      />
-                      {edu.degree}
-                    </h4>
-                    <span className="edu-period">{edu.period}</span>
+          <div className="cert-column">
+            <h3 className="sub-block-title">Certifications</h3>
+            <div className="cert-list" style={{ marginTop: 0 }}>
+              {portfolioData.certifications.map((cert) => (
+                <article key={cert.id} className="cert-card-rich">
+                  <div className="cert-card-top">
+                    <h4 className="cert-title">{cert.title}</h4>
+                    <span className="project-date">{cert.date}</span>
                   </div>
-                  <p className="edu-school">{edu.institution}</p>
-                  {edu.score && <span className="edu-score">Score: {edu.score}</span>}
+                  <p className="cert-meta">
+                    <Award
+                      size={12}
+                      style={{ display: 'inline', marginRight: '5px', verticalAlign: '-1px' }}
+                    />
+                    {cert.issuer}
+                  </p>
+                  <p className="cert-summary">{cert.summary}</p>
                 </article>
               ))}
             </div>
 
-            {portfolioData.achievementsNote.isPlaceholder && (
-              <div className="placeholder-box" style={{ marginTop: 'var(--space-5)' }}>
-                <span className="placeholder-badge">Placeholder</span>
-                <span>
-                  <strong>Achievements &amp; Awards:</strong>{' '}
-                  {portfolioData.achievementsNote.message}
+            <article className="mba-note-card">
+              <div className="skill-card-head">
+                <span className="skill-icon-wrap" aria-hidden="true">
+                  <Compass size={18} />
                 </span>
+                <h4 className="skill-card-title" style={{ fontSize: 'var(--text-base)' }}>
+                  Professional Approach
+                </h4>
               </div>
-            )}
+              <p className="project-desc">
+                As an MBA student transitioning from Commerce into consulting and corporate finance, I value structured thinking, thorough preparation, and clear collaboration across diverse teams.
+              </p>
+            </article>
           </div>
         </div>
       </div>

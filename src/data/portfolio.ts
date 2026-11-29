@@ -3,12 +3,7 @@
  * PORTFOLIO DATA — SINGLE SOURCE OF TRUTH
  * ============================================================================
  * Edit any section below to update your portfolio content without touching UI
- * components. All entries currently present are extracted strictly from:
- *   My_resume/AVNEET RESUME.pdf
- *
- * Fields marked with `PLACEHOLDER` are items not present in your CV yet
- * (e.g., custom bio summary, GitHub/Live project links, target role).
- * Replace `null` or placeholder strings with real values whenever ready.
+ * components.
  * ============================================================================
  */
 
@@ -18,15 +13,12 @@ export interface ProjectItem {
   organization: string;
   date: string;
   category: string;
-  /** Highlights a primary metric or takeaway if explicitly stated in CV */
   highlightMetric?: string;
   shortDescription: string;
   bullets: string[];
   tags: string[];
   featured?: boolean;
-  /** PLACEHOLDER: Add GitHub repo URL when available, or keep null */
   githubUrl: string | null;
-  /** PLACEHOLDER: Add live dashboard / presentation / store URL when available */
   liveUrl: string | null;
 }
 
@@ -45,8 +37,7 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   date: string;
-  /** PLACEHOLDER: Add verification link or credential ID if available */
-  credentialUrl: string | null;
+  summary: string;
 }
 
 export interface EducationItem {
@@ -55,7 +46,16 @@ export interface EducationItem {
   institution: string;
   period: string;
   score?: string;
+  note: string;
   status: 'Current' | 'Completed';
+}
+
+export interface AchievementItem {
+  id: string;
+  title: string;
+  context: string;
+  badge: string;
+  description: string;
 }
 
 export interface SkillGroup {
@@ -69,15 +69,13 @@ export const portfolioData = {
   profile: {
     name: 'Avneet Kaur Bhogal',
     initials: 'AB',
-    /** Derived strictly from current enrollment in CV */
-    headline: 'MBA Candidate · Business Analytics & Finance',
+    headline: 'MBA Candidate · Finance and Consulting',
+    headerRole: 'MBA · Finance & Consulting',
     location: 'Ludhiana, Punjab',
     email: 'avneet76963@gmail.com',
     mobile: '7696307352',
-    linkedinUrl: 'https://www.linkedin.com/in/avneet-kaur-bhogal',
-    linkedinDisplay: 'linkedin.com/in/avneet-kaur-bhogal',
-    /** PLACEHOLDER: Add GitHub profile URL when created, or leave null */
-    githubProfileUrl: null as string | null,
+    linkedinUrl: 'https://www.linkedin.com/in/avneet-kaur-bhogal-970a243a4/',
+    linkedinDisplay: 'linkedin.com/in/avneet-kaur-bhogal-970a243a4',
     cvDownloadUrl: '/Avneet-Kaur-Bhogal-CV.pdf',
     cvFileName: 'Avneet-Kaur-Bhogal-CV.pdf',
     photo: {
@@ -85,26 +83,19 @@ export const portfolioData = {
       fallback: '/images/avneet-portrait.jpg',
       alt: 'Portrait of Avneet Kaur Bhogal in formal dark navy blazer and white collared shirt',
     },
-    /**
-     * Factual hero sub-copy grounded solely in CV credentials.
-     */
     heroIntro:
-      'Pursuing a Master of Business Administration at Lovely Professional University following a Bachelor of Commerce (80%). Combining financial ratio analysis, Power BI & Tableau reporting, and brand positioning.',
-    /**
-     * PLACEHOLDER: Your CV does not include a personal summary/career objective.
-     * Replace `isPlaceholder: true` and edit `customBio` below with your own
-     * target role and personal statement.
-     */
+      'Pursuing a Master of Business Administration at Lovely Professional University with a Commerce foundation (80%). Focused on financial consulting, strategic analysis, and structured problem-solving.',
     summary: {
-      isPlaceholder: true,
-      careerFocusPlaceholder:
-        '[Placeholder: Add your target internship or graduate role — e.g., Business Analyst, Financial Analyst, or Brand Strategy Associate]',
       paragraphs: [
-        'I am an MBA candidate at Lovely Professional University, Phagwara (August 2026 – Present), building on a Bachelor of Commerce degree from Khalsa College For Women, Ludhiana (80%) and Senior Secondary honours (93%).',
-        'My academic and industry-oriented work spans brand strategy and go-to-market execution (Brand the Unbranded – Pouché), three-year comparative corporate ratio analysis (Ashok Leyland vs. Force Motors), and interactive KPI dashboarding in Power BI (Global Superstore).',
+        'I am an MBA candidate at Lovely Professional University, with a background in Commerce and a keen interest in Financial Consulting and Strategy, focusing on financial analysis, business research, strategic decision-making, and problem-solving. I am passionate about continuous learning, exploring business trends, and developing practical insights into the corporate world.',
+        'Through classroom case discussions, collaborative team assignments, and industry-oriented learning programs, I enjoy breaking down ambiguous business problems into clear, actionable perspectives while steadily strengthening my analytical and executive communication skills.',
+      ],
+      focusPillars: [
+        'Financial Consulting & Strategy',
+        'Business Research & Case Analysis',
+        'Executive & Team Communication',
       ],
     },
-    /** Verifiable highlights extracted directly from the CV */
     highlights: [
       {
         value: '₹20,000',
@@ -129,6 +120,7 @@ export const portfolioData = {
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
     { id: 'experience', label: 'Experience' },
+    { id: 'education', label: 'Education' },
     { id: 'contact', label: 'Contact' },
   ],
 
@@ -136,13 +128,13 @@ export const portfolioData = {
     {
       id: 'tools',
       title: 'Tools & Platforms',
-      subtitle: 'Technical stack listed in CV for data modeling, visualization, and visual design.',
+      subtitle: 'Technical stack used for financial modeling, reporting, dashboards, and visual presentation.',
       items: ['MS Excel', 'PowerPoint', 'Power BI', 'Tableau', 'Canva'],
     },
     {
       id: 'core',
       title: 'Core Competencies',
-      subtitle: 'Interpersonal and execution strengths developed across coursework and team projects.',
+      subtitle: 'Interpersonal and execution strengths honed through presentations, group discussions, and projects.',
       items: [
         'Communication',
         'Team Player',
@@ -154,7 +146,7 @@ export const portfolioData = {
     {
       id: 'domains',
       title: 'Applied Domains',
-      subtitle: 'Subject areas practiced across projects, certifications, and BNY Spectrum sessions.',
+      subtitle: 'Business and analytical themes explored across projects, certifications, and BNY Spectrum.',
       items: [
         'Financial Ratio Analysis',
         'STP & Brand Positioning',
@@ -253,14 +245,16 @@ export const portfolioData = {
       title: 'Data Visualisation through Excel and PowerBI',
       issuer: 'LPU',
       date: 'Sep 2026 – Oct 2026',
-      credentialUrl: null,
+      summary:
+        'Focused on transforming raw business datasets into clear visual reports and management-ready dashboards.',
     },
     {
       id: 'ai-literacy-ey-lpu',
       title: 'AI Literacy and Application',
       issuer: 'EY & LPU',
       date: 'Sep 2026 – Nov 2026',
-      credentialUrl: null,
+      summary:
+        'Explored practical AI concepts, workplace productivity applications, and responsible decision support in modern enterprises.',
     },
   ] satisfies CertificationItem[],
 
@@ -270,6 +264,7 @@ export const portfolioData = {
       degree: 'Master of Business Administration',
       institution: 'Lovely Professional University, Phagwara',
       period: 'August 2026 – Present',
+      note: 'Building graduate-level foundations in financial consulting, corporate strategy, business research, and team-based case problem-solving.',
       status: 'Current',
     },
     {
@@ -278,6 +273,7 @@ export const portfolioData = {
       institution: 'Khalsa College For Women, Ludhiana',
       period: 'July 2023 – June 2026',
       score: '80%',
+      note: 'Developed strong grounding in accounting, corporate finance, taxation, and commercial law while actively participating in academic competitions.',
       status: 'Completed',
     },
     {
@@ -286,18 +282,35 @@ export const portfolioData = {
       institution: 'Spring Dale Public School, Ludhiana',
       period: 'April 2022 – March 2023',
       score: '93%',
+      note: 'Completed senior secondary studies with distinction and strong academic consistency across commerce and communication subjects.',
       status: 'Completed',
     },
   ] satisfies EducationItem[],
 
-  /**
-   * PLACEHOLDER: Dedicated extra-curricular achievements or awards section.
-   * Your current CV has no separate Achievements section (key milestones are
-   * shown in Profile Highlights above). Add items here when ready.
-   */
-  achievementsNote: {
-    isPlaceholder: true,
-    message:
-      'Additional awards, competitions, or leadership roles can be added in src/data/portfolio.ts.',
-  },
+  achievements: [
+    {
+      id: 'intra-college-gd',
+      title: 'Intra-College Group Discussion Winner',
+      context: 'College Competition',
+      badge: '1st Place',
+      description:
+        'Won the intra-college Group Discussion competition by presenting structured viewpoints, active listening, and persuasive reasoning in a collaborative panel setting.',
+    },
+    {
+      id: 'khalsa-2nd-sem-rank',
+      title: '3rd Highest Academic Score in 2nd Semester',
+      context: 'Khalsa College For Women, Ludhiana',
+      badge: 'Top 3 Merit',
+      description:
+        'Secured the 3rd highest score in the 2nd semester during the Bachelor of Commerce program through consistent academic discipline.',
+    },
+    {
+      id: 'english-top-scorer',
+      title: 'School Top Scorer Award in English',
+      context: 'School Academic Recognition',
+      badge: 'Top Scorer',
+      description:
+        'Recognized in school for achieving the highest score in English, laying an early foundation for clear written and executive communication.',
+    },
+  ] satisfies AchievementItem[],
 };

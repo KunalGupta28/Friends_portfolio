@@ -44,7 +44,7 @@ export function Contact() {
       <div className="container">
         <div className="section-header">
           <span className="eyebrow">
-            <span className="eyebrow-num">05</span>
+            <span className="eyebrow-num">06</span>
             <span>Contact</span>
           </span>
           <h2 className="section-title">Get in Touch</h2>

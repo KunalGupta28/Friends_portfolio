@@ -17,9 +17,9 @@ export function About() {
             <span className="eyebrow-num">01</span>
             <span>About</span>
           </span>
-          <h2 className="section-title">Commerce Foundations, Quantitative Analysis &amp; Brand Execution</h2>
+          <h2 className="section-title">Commerce Foundations, Financial Consulting &amp; Strategy</h2>
           <p className="section-subtitle">
-            Academic background and analytical focus documented strictly from my CV.
+            Academic perspective, strategic mindset, and commitment to continuous corporate learning.
           </p>
         </div>
 
@@ -29,15 +29,13 @@ export function About() {
               <p key={paragraph}>{paragraph}</p>
             ))}
 
-            {profile.summary.isPlaceholder && (
-              <div className="placeholder-box" role="note" aria-label="Editable summary placeholder">
-                <span className="placeholder-badge">Placeholder</span>
-                <span>
-                  {profile.summary.careerFocusPlaceholder} — update{' '}
-                  <code>profile.summary</code> in <code>src/data/portfolio.ts</code>.
+            <div className="skill-tags" style={{ paddingTop: 'var(--space-2)' }}>
+              {profile.summary.focusPillars.map((pillar) => (
+                <span key={pillar} className="pill-tag">
+                  {pillar}
                 </span>
-              </div>
-            )}
+              ))}
+            </div>
           </div>
 
           <aside className="about-aside" aria-label="Profile snapshot">
@@ -48,16 +46,16 @@ export function About() {
                 <span className="fact-val">MBA, LPU Phagwara</span>
               </li>
               <li className="fact-row">
+                <span className="fact-key">Primary Focus</span>
+                <span className="fact-val">Finance &amp; Consulting</span>
+              </li>
+              <li className="fact-row">
                 <span className="fact-key">Undergraduate</span>
                 <span className="fact-val">B.Com · 80%</span>
               </li>
               <li className="fact-row">
                 <span className="fact-key">Senior Secondary</span>
                 <span className="fact-val">93% · Spring Dale</span>
-              </li>
-              <li className="fact-row">
-                <span className="fact-key">Primary Tools</span>
-                <span className="fact-val">Power BI, Tableau, Excel</span>
               </li>
               <li className="fact-row">
                 <span className="fact-key">Location</span>
