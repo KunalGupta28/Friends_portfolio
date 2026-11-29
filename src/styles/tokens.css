@@ -1,0 +1,94 @@
+/* ============================================================================
+ * DESIGN TOKENS — Editorial Warm Alabaster, Deep Forest & Terracotta
+ * Light mode is the default; dark mode uses warm pine-charcoal surfaces
+ * with sage and terracotta accents. All pairs meet WCAG AA contrast.
+ * ============================================================================ */
+
+:root {
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.3125rem;    /* 21px */
+  --text-2xl: 1.625rem;    /* 26px */
+  --text-3xl: clamp(1.85rem, 3vw, 2.5rem);
+  --text-hero: clamp(2.4rem, 5vw, 3.85rem);
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-8: 3rem;     /* 48px */
+  --space-10: 4rem;    /* 64px */
+  --space-12: 5.5rem;  /* 88px */
+
+  /* Radii & Layout */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --container-max: 1120px;
+  --nav-height: 72px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 550ms;
+
+  /* Light Theme Palette */
+  --bg-canvas: #F7F4EE;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFEAE0;
+  --bg-header: rgba(247, 244, 238, 0.88);
+  --text-primary: #16211C;
+  --text-secondary: #43524A;
+  --text-muted: #5C6962;
+
+  --accent-primary: #1B4332;
+  --accent-primary-hover: #143326;
+  --accent-on-primary: #FFFFFF;
+  --accent-primary-soft: rgba(27, 67, 50, 0.08);
+
+  --accent-warm: #B44327;
+  --accent-warm-soft: rgba(180, 67, 39, 0.09);
+
+  --border-subtle: #DFD8CA;
+  --border-strong: #C7BEB0;
+  --shadow-sm: 0 2px 10px rgba(22, 33, 28, 0.04);
+  --shadow-md: 0 14px 34px rgba(22, 33, 28, 0.07);
+  --focus-ring: 0 0 0 3px rgba(180, 67, 39, 0.28);
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #111714;
+  --bg-surface: #19221E;
+  --bg-subtle: #212C27;
+  --bg-header: rgba(17, 23, 20, 0.88);
+  --text-primary: #F3EFE6;
+  --text-secondary: #C4CBC6;
+  --text-muted: #98A49E;
+
+  --accent-primary: #74B492;
+  --accent-primary-hover: #8AC4A5;
+  --accent-on-primary: #0E1511;
+  --accent-primary-soft: rgba(116, 180, 146, 0.13);
+
+  --accent-warm: #E07A5F;
+  --accent-warm-soft: rgba(224, 122, 95, 0.14);
+
+  --border-subtle: #2B3731;
+  --border-strong: #3E4D45;
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.34);
+  --focus-ring: 0 0 0 3px rgba(224, 122, 95, 0.34);
+}
