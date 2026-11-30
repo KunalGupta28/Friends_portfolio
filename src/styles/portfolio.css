@@ -37,18 +37,32 @@ body::before {
   background-repeat: no-repeat;
 }
 
-/* Dark-mode sunlit meadow & sage-olive bokeh light shapes behind the frosted panes */
+/* Dark-mode violet-indigo glow layer — reference-matched left-side glows */
 [data-theme='dark'] body::after {
   content: '';
   position: fixed;
-  inset: 0;
+  inset: -10%;
   z-index: -1;
   pointer-events: none;
+  opacity: var(--glow-opacity, 1);
   background:
-    radial-gradient(ellipse 20rem 20rem at 20% 28%, rgba(124, 172, 102, 0.28) 0%, transparent 70%),
-    radial-gradient(ellipse 18rem 22rem at 54% 48%, rgba(142, 184, 92, 0.24) 0%, transparent 70%),
-    radial-gradient(ellipse 19rem 21rem at 82% 34%, rgba(92, 152, 114, 0.30) 0%, transparent 70%),
-    radial-gradient(ellipse 22rem 18rem at 34% 78%, rgba(102, 156, 106, 0.26) 0%, transparent 72%);
+    radial-gradient(ellipse 40vw 38vh at 15% 28%, rgba(121, 48, 215, 0.72) 0%, transparent 68%),
+    radial-gradient(ellipse 38vw 44vh at 21% 55%, rgba(81, 50, 229, 0.62) 0%, transparent 66%),
+    radial-gradient(ellipse 32vw 36vh at 10% 86%, rgba(31, 10, 101, 0.72) 0%, transparent 65%),
+    radial-gradient(ellipse 44vw 38vh at 5% 10%, rgba(22, 7, 66, 0.70) 0%, transparent 72%),
+    radial-gradient(ellipse 28vw 26vh at 85% 90%, rgba(29, 11, 23, 0.45) 0%, transparent 70%);
+  filter: blur(60px);
+}
+
+@media (max-width: 768px) {
+  [data-theme='dark'] body::after {
+    background:
+      radial-gradient(ellipse 58vw 34vh at 12% 26%, rgba(121, 48, 215, 0.72) 0%, transparent 68%),
+      radial-gradient(ellipse 52vw 38vh at 16% 52%, rgba(81, 50, 229, 0.60) 0%, transparent 66%),
+      radial-gradient(ellipse 46vw 32vh at 8% 84%, rgba(31, 10, 101, 0.70) 0%, transparent 65%),
+      radial-gradient(ellipse 54vw 34vh at 4% 8%, rgba(22, 7, 66, 0.68) 0%, transparent 72%),
+      radial-gradient(ellipse 36vw 24vh at 88% 92%, rgba(29, 11, 23, 0.45) 0%, transparent 70%);
+  }
 }
 
 img {
@@ -1616,5 +1630,89 @@ button {
   .contact-item:hover,
   .contact-panel:hover {
     transform: none !important;
+  }
+
+  /* Disable glow drift animation */
+  [data-theme='dark'] body::after {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+ * DARK-MODE GRADIENT BORDER (Violet-Pink Rim Light — Reference-Matched)
+ * Uses CSS mask-composite on ::before so the 1px rim light respects
+ * large border-radius while fading from bright violet on the left/top-left
+ * to nearly invisible on the right edge.
+ * ============================================================================ */
+
+[data-theme='dark'] .glass,
+[data-theme='dark'] .glass-subtle {
+  position: relative;
+  border: 1px solid transparent;
+  box-shadow:
+    var(--glass-highlight),
+    var(--glass-shadow);
+}
+
+[data-theme='dark'] .glass::before,
+[data-theme='dark'] .glass-subtle::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-border-gradient);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Dark-mode glass nesting: inner elements use plain translucent fill,
+   no backdrop-filter, to avoid performance issues with stacked blurs. */
+[data-theme='dark'] .project-metric-box,
+[data-theme='dark'] .nav-links {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(184, 114, 246, 0.18);
+}
+
+/* Dark-mode modal backdrop */
+[data-theme='dark'] .modal-backdrop {
+  background: rgba(4, 2, 12, 0.72);
+}
+
+/* ============================================================================
+ * DARK-MODE SUBTLE SLOW GLOW DRIFT (Optional ambient animation)
+ * ============================================================================ */
+@keyframes glow-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(1.5%, -1%) scale(1.02); }
+  66%      { transform: translate(-1%, 1.5%) scale(0.98); }
+}
+
+[data-theme='dark'] body::after {
+  animation: glow-drift 50s ease-in-out infinite;
+}
+
+/* ============================================================================
+ * PREFERS-REDUCED-TRANSPARENCY: Solid fallback for dark mode glass
+ * ============================================================================ */
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme='dark'] .glass,
+  [data-theme='dark'] .glass-subtle,
+  [data-theme='dark'] .site-header,
+  [data-theme='dark'] .mobile-drawer {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(40, 36, 70, 0.92) !important;
+    border-color: rgba(184, 114, 246, 0.35) !important;
   }
 }

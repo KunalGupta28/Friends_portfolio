@@ -137,75 +137,82 @@
 }
 
 [data-theme='dark'] {
-  /* Dark Theme Palette — Lighter Botanical Sage-Moss Green (AgrixAI Frosted Look) */
-  --bg-canvas: #1D3B2B;
-  --bg-surface: #254836;
-  --bg-subtle: #2E5741;
-  --bg-header: rgba(34, 65, 48, 0.56);
-  --bg-header-fallback: rgba(28, 56, 41, 0.96);
+  /* Dark Theme Palette — Violet-Indigo Glassmorphism (Reference-Matched) */
+  --bg-canvas: #07040F;
+  --bg-surface: #110D1E;
+  --bg-subtle: #1A1428;
+  --bg-header: rgba(11, 7, 21, 0.60);
+  --bg-header-fallback: rgba(11, 7, 21, 0.96);
   --bg-depth:
-    radial-gradient(40rem 28rem at 16% 12%, rgba(92, 146, 108, 0.44), transparent 64%),
-    radial-gradient(36rem 26rem at 84% 14%, rgba(114, 162, 118, 0.38), transparent 62%),
-    radial-gradient(34rem 28rem at 52% 40%, rgba(138, 174, 88, 0.26), transparent 64%),
-    radial-gradient(38rem 30rem at 22% 72%, rgba(82, 138, 96, 0.36), transparent 64%),
-    radial-gradient(36rem 28rem at 80% 78%, rgba(124, 164, 92, 0.24), transparent 64%),
-    linear-gradient(150deg, #274D39 0%, #1D3A2B 52%, #173023 100%);
+    linear-gradient(100deg, #120634 0%, #0B0715 40%, #07040F 100%);
 
-  --text-primary: #F6F9F4;
-  --text-secondary: #DCE6DE;
-  --text-muted: #B8C9BC;
+  /* ── Dark-mode radii (larger to match reference) ── */
+  --radius-sm: 12px;
+  --radius-md: 30px;
+  --radius-lg: 52px;
 
-  --accent-primary: #A3DC6E;
-  --accent-primary-hover: #B4E684;
-  --accent-on-primary: #13281A;
-  --accent-primary-soft: rgba(163, 220, 110, 0.18);
-  --accent-gradient: linear-gradient(135deg, #96D45F 0%, #B8E788 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #A4DF70 0%, #C7F09B 100%);
+  --text-primary: #F2EDFA;
+  --text-secondary: #D4CCE6;
+  --text-muted: #9B90B4;
+
+  --accent-primary: #B872F6;
+  --accent-primary-hover: #CB94FF;
+  --accent-on-primary: #150820;
+  --accent-primary-soft: rgba(184, 114, 246, 0.16);
+  --accent-gradient: linear-gradient(135deg, #9B52E0 0%, #B872F6 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #AD66EE 0%, #CB94FF 100%);
 
   --accent-warm: #E9BA52;
-  --accent-warm-soft: rgba(233, 186, 82, 0.18);
+  --accent-warm-soft: rgba(233, 186, 82, 0.16);
   --accent-warm-gradient: linear-gradient(135deg, #E2AC3E 0%, #F4CE74 100%);
 
-  --border-subtle: rgba(232, 245, 234, 0.22);
-  --border-strong: rgba(232, 245, 234, 0.40);
-  --shadow-sm: 0 4px 16px rgba(10, 24, 16, 0.22);
-  --shadow-md: 0 18px 42px rgba(10, 24, 16, 0.34);
-  --focus-ring: 0 0 0 3px rgba(233, 186, 82, 0.45);
+  --border-subtle: rgba(184, 114, 246, 0.18);
+  --border-strong: rgba(184, 114, 246, 0.38);
+  --shadow-sm: 0 4px 16px rgba(4, 2, 12, 0.32);
+  --shadow-md: 0 18px 42px rgba(4, 2, 12, 0.48);
+  --focus-ring: 0 0 0 3px rgba(184, 114, 246, 0.45);
 
-  /* Dark Mode Glassmorphism — Airy Milky-Sage Frosted Panels */
+  /* Dark Mode Glassmorphism — Smoky Lavender-Gray Frosted Panels */
   --glass-bg: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.19) 0%,
-    rgba(26, 52, 38, 0.34) 55%,
-    rgba(220, 242, 225, 0.14) 100%
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.06) 55%,
+    rgba(255, 255, 255, 0.08) 100%
   );
   --glass-bg-subtle: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.21) 0%,
-    rgba(30, 58, 42, 0.32) 100%
+    135deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.05) 100%
   );
-  --glass-bg-nested: rgba(255, 255, 255, 0.10);
-  --glass-bg-overlay: rgba(24, 49, 36, 0.80);
-  --glass-bg-fallback: rgba(31, 61, 45, 0.96);
-  --glass-border: rgba(240, 250, 242, 0.32);
-  --glass-border-strong: rgba(240, 250, 242, 0.56);
+  --glass-bg-nested: rgba(255, 255, 255, 0.07);
+  --glass-bg-overlay: rgba(16, 10, 32, 0.82);
+  --glass-bg-fallback: rgba(40, 36, 70, 0.85);
+  --glass-border: rgba(184, 114, 246, 0.28);
+  --glass-border-strong: rgba(184, 114, 246, 0.55);
+  --glass-border-gradient: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(184, 114, 246, 0.90) 20%,
+    rgba(150, 130, 255, 0.45) 45%,
+    rgba(255, 255, 255, 0.08) 82%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  --glow-opacity: 1;
   --glass-highlight:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
-    inset 1px 0 1px rgba(230, 248, 234, 0.22),
-    inset 0 -1px 0 rgba(14, 32, 22, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 1px 0 0 rgba(184, 114, 246, 0.45);
   --glass-shadow:
-    0 18px 44px rgba(10, 26, 17, 0.32),
-    0 4px 14px rgba(10, 26, 17, 0.18);
-  --glass-blur: 24px;
-  --glass-nav-blur: 20px;
-  --glass-saturate: 155%;
+    0 30px 60px -25px rgba(0, 0, 0, 0.55);
+  --glass-blur: 40px;
+  --glass-nav-blur: 28px;
+  --glass-saturate: 110%;
 
-  /* Dark Mode Neumorphism (Soft Sage Controls inside Frosted Glass) */
-  --neu-surface: rgba(255, 255, 255, 0.12);
-  --neu-surface-hover: rgba(255, 255, 255, 0.20);
-  --neu-surface-inset: rgba(15, 34, 24, 0.38);
-  --neu-shadow-light: rgba(235, 250, 238, 0.22);
-  --neu-shadow-dark: rgba(10, 26, 17, 0.44);
+  /* Dark Mode Neumorphism (Violet-Tinted Controls inside Frosted Glass) */
+  --neu-surface: rgba(255, 255, 255, 0.09);
+  --neu-surface-hover: rgba(255, 255, 255, 0.16);
+  --neu-surface-inset: rgba(10, 6, 24, 0.42);
+  --neu-shadow-light: rgba(184, 114, 246, 0.18);
+  --neu-shadow-dark: rgba(4, 2, 12, 0.52);
   --neu-raised:
     -2px -2px 6px var(--neu-shadow-light),
     3px 4px 9px var(--neu-shadow-dark);
@@ -216,13 +223,13 @@
     inset 2px 2px 6px var(--neu-shadow-dark),
     inset -2px -2px 5px var(--neu-shadow-light);
   --neu-inset:
-    inset 2px 2px 6px rgba(10, 26, 17, 0.44),
-    inset -2px -2px 5px rgba(235, 250, 238, 0.16);
+    inset 2px 2px 6px rgba(4, 2, 12, 0.52),
+    inset -2px -2px 5px rgba(184, 114, 246, 0.12);
   --neu-primary-shadow:
-    -2px -2px 7px rgba(202, 242, 162, 0.26),
-    3px 5px 14px rgba(10, 26, 17, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    -2px -2px 7px rgba(184, 114, 246, 0.24),
+    3px 5px 14px rgba(4, 2, 12, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.40);
   --neu-primary-pressed:
-    inset 0 2px 6px rgba(14, 34, 20, 0.46),
-    inset 0 -1px 2px rgba(255, 255, 255, 0.25);
+    inset 0 2px 6px rgba(10, 4, 22, 0.52),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.20);
 }
