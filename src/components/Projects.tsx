@@ -153,7 +153,7 @@ export function Projects() {
                   <ProjectLinks project={project} />
                   <button
                     type="button"
-                    className="btn btn-secondary btn-sm"
+                    className="btn btn-primary btn-sm"
                     onClick={() => setSelectedProject(project)}
                   >
                     View Case Study

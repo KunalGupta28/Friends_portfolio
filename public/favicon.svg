@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#1B4332"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#F7F4EE" font-family="Georgia, serif" font-weight="700" font-size="28" letter-spacing="-1">AB</text>
+  <defs>
+    <linearGradient id="ab-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7930D7" />
+      <stop offset="100%" stop-color="#5132E5" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#ab-grad)" />
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#B872F6" stroke-opacity="0.55" stroke-width="2" />
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#F2EDFA" font-family="Georgia, serif" font-weight="700" font-size="28" letter-spacing="-1">AB</text>
 </svg>

@@ -1,5 +1,5 @@
 import { Download, Menu, Moon, Sun, X, ArrowUpRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { portfolioData } from '../data/portfolio';
 
 interface HeaderProps {
@@ -11,7 +11,31 @@ interface HeaderProps {
 export function Header({ activeSection, theme, onToggleTheme }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
+  const navRef = useRef<HTMLElement | null>(null);
   const { profile, navLinks } = portfolioData;
+
+  useLayoutEffect(() => {
+    const updatePill = () => {
+      const nav = navRef.current;
+      if (!nav) return;
+      const activeEl = nav.querySelector<HTMLElement>(`.nav-link[href="#${activeSection}"]`);
+      if (!activeEl) return;
+      setPillStyle({
+        left: activeEl.offsetLeft,
+        width: activeEl.offsetWidth,
+        ready: true,
+      });
+    };
+
+    updatePill();
+    window.addEventListener('resize', updatePill, { passive: true });
+    return () => window.removeEventListener('resize', updatePill);
+  }, [activeSection]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -42,7 +66,15 @@ export function Header({ activeSection, theme, onToggleTheme }: HeaderProps) {
           </span>
         </a>
 
-        <nav className="nav-links" aria-label="Primary navigation">
+        <nav ref={navRef} className="nav-links" aria-label="Primary navigation">
+          <span
+            className={`nav-active-pill ${pillStyle.ready ? 'is-ready' : ''}`}
+            aria-hidden="true"
+            style={{
+              transform: `translateX(${pillStyle.left}px)`,
+              width: `${pillStyle.width}px`,
+            }}
+          />
           {navLinks.map((link) => (
             <a
               key={link.id}

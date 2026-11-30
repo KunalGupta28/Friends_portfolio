@@ -6,10 +6,12 @@ import { Experience } from './components/Experience';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { InteractiveBackground } from './components/InteractiveBackground';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
 import { portfolioData } from './data/portfolio';
 import { useActiveSection } from './hooks/useActiveSection';
+import { usePortfolioMotion } from './hooks/usePortfolioMotion';
 
 export function App() {
   const sectionIds = useMemo(
@@ -17,6 +19,7 @@ export function App() {
     [],
   );
   const activeSection = useActiveSection(sectionIds);
+  usePortfolioMotion();
 
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const attr = document.documentElement.getAttribute('data-theme');
@@ -38,6 +41,8 @@ export function App() {
 
   return (
     <>
+      <InteractiveBackground />
+
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
