@@ -31,10 +31,24 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   background-image: var(--bg-depth);
   background-repeat: no-repeat;
+}
+
+/* Dark-mode sunlit meadow & sage-olive bokeh light shapes behind the frosted panes */
+[data-theme='dark'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 20rem 20rem at 20% 28%, rgba(124, 172, 102, 0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 18rem 22rem at 54% 48%, rgba(142, 184, 92, 0.24) 0%, transparent 70%),
+    radial-gradient(ellipse 19rem 21rem at 82% 34%, rgba(92, 152, 114, 0.30) 0%, transparent 70%),
+    radial-gradient(ellipse 22rem 18rem at 34% 78%, rgba(102, 156, 106, 0.26) 0%, transparent 72%);
 }
 
 img {
@@ -109,8 +123,8 @@ button {
 
   .glass-subtle {
     background: var(--glass-bg-subtle);
-    backdrop-filter: blur(14px) saturate(var(--glass-saturate));
-    -webkit-backdrop-filter: blur(14px) saturate(var(--glass-saturate));
+    backdrop-filter: blur(18px) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(18px) saturate(var(--glass-saturate));
   }
 }
 
@@ -302,7 +316,12 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
+  padding: 0.25rem 0.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-nested);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
 }
 
 .nav-link {
@@ -1007,6 +1026,8 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  background: var(--glass-bg-nested);
+  border-color: var(--glass-border);
 }
 
 .project-metric-pill {
