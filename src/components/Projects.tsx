@@ -67,7 +67,7 @@ export function Projects() {
           </span>
           <h2 className="section-title">Selected Academic &amp; Analytical Work</h2>
           <p className="section-subtitle">
-            Three applied projects across brand building, business intelligence, and corporate finance.
+            Five applied projects spanning brand strategy, business intelligence, corporate finance, operations, and growth consulting.
           </p>
         </div>
 

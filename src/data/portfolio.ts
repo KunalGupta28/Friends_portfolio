@@ -38,6 +38,7 @@ export interface CertificationItem {
   issuer: string;
   date: string;
   summary: string;
+  credentialUrl?: string | null;
 }
 
 export interface EducationItem {
@@ -84,7 +85,7 @@ export const portfolioData = {
       alt: 'Portrait of Avneet Kaur Bhogal in formal dark navy blazer and white collared shirt',
     },
     heroIntro:
-      'Pursuing a Master of Business Administration at Lovely Professional University with a Commerce foundation (80%). Focused on financial consulting, strategic analysis, and structured problem-solving.',
+      'An ambitious and growth-oriented MBA Candidate with a keen interest in financial consulting, business strategy and analytical thinking. Passionate about exploring new perspectives, solving business challenges and continuously developing skills to create meaningful impact.',
     summary: {
       paragraphs: [
         'I am an MBA candidate at Lovely Professional University, with a background in Commerce and a keen interest in Financial Consulting and Strategy, focusing on financial analysis, business research, strategic decision-making, and problem-solving. I am passionate about continuous learning, exploring business trends, and developing practical insights into the corporate world.',
@@ -215,6 +216,44 @@ export const portfolioData = {
       githubUrl: null,
       liveUrl: null,
     },
+    {
+      id: 'operations-management-apm-industries',
+      title: 'Operations Management Study – APM Industries',
+      organization: 'LPU · OPRM639',
+      date: 'Nov 2026',
+      category: 'Operations & Process Consulting',
+      highlightMetric: '60% Utilisation · 75% Efficiency',
+      shortDescription:
+        'Evaluated a B2B plastic injection moulding plant in Ludhiana across process flow, facility layout, capacity bottlenecks, and moving-average demand forecasting.',
+      bullets: [
+        'Mapped an 11-stage injection moulding process with closed-loop in-house scrap recycling, unit economics (₹11 cost / ₹15 price on cycle parts), and a 1,000 sq. ft. two-storey layout.',
+        'Assessed weekly cycle-part capacity (10,000 design, 8,000 effective, 6,000 actual), identifying order volume (60% utilisation) and mould change-overs (75% efficiency) as primary bottlenecks.',
+        'Demonstrated a 3-month moving-average forecast (MAD ~2,444 pieces; MAPE ~9.6%) and proposed a 3-month roadmap covering mould grouping, floor zoning, Excel order tracking, and a product website.',
+      ],
+      tags: ['Operations Analysis', 'Capacity & Bottlenecks', 'Facility Layout', 'Demand Forecasting'],
+      featured: false,
+      githubUrl: null,
+      liveUrl: null,
+    },
+    {
+      id: 'naturals-bridal360-strategy',
+      title: 'Naturals Bridal360 – The Monopoly Blueprint',
+      organization: 'BSmart Case Competition',
+      date: 'MBA Case Study',
+      category: 'Strategic Growth Consulting',
+      highlightMetric: 'Hybrid Marketplace · 3-City Pilot',
+      shortDescription:
+        'Proposed a hybrid bridal beauty marketplace combining Naturals’ 1,000+ salon hubs with verified independent artists across a six-stage bridal journey.',
+      bullets: [
+        'Compared salon-only, open marketplace, and hybrid models; recommended a hybrid structure using Naturals salons for consultations and trials while independent talent expands specialist reach.',
+        'Structured a 5-gate artist verification and wedding-day SLA framework alongside franchise revenue-protection rules and a 12% blended commission plus service-attach model.',
+        'Modelled an illustrative 3-year rollout (2,000 to 20,000 bookings; ₹7.0 cr to ₹80.0 cr GBV) governed by pilot rating, on-time fulfilment, and CAC payback gates.',
+      ],
+      tags: ['Growth Strategy', 'Marketplace Design', 'Unit Economics', 'Go-To-Market Roadmap'],
+      featured: false,
+      githubUrl: null,
+      liveUrl: null,
+    },
   ] satisfies ProjectItem[],
 
   experience: [
@@ -255,6 +294,33 @@ export const portfolioData = {
       date: 'Sep 2026 – Nov 2026',
       summary:
         'Explored practical AI concepts, workplace productivity applications, and responsible decision support in modern enterprises.',
+    },
+    {
+      id: 'corporate-financial-statement-analysis',
+      title: 'Corporate Financial Statement Analysis',
+      issuer: 'LinkedIn Learning',
+      date: 'Nov 12, 2026 · 3h 47m',
+      summary:
+        'Covered financial statement analysis techniques to evaluate corporate profitability, liquidity, and financial health.',
+      credentialUrl: 'https://drive.google.com/file/d/11f_f-PJfkyQI-Ad3RShflaAE_5I0KfLN/view',
+    },
+    {
+      id: 'financial-modeling-foundations',
+      title: 'Financial Modeling Foundations',
+      issuer: 'LinkedIn Learning',
+      date: 'Nov 22, 2026 · 3h 32m',
+      summary:
+        'Developed structured financial modeling skills for organising business assumptions, forecasts, and valuation logic.',
+      credentialUrl: 'https://drive.google.com/file/d/13cHlU8Aun6NS2-6xEyMzGZXXkqYFhikc/view',
+    },
+    {
+      id: 'fpa-foundations',
+      title: 'Financial Planning and Analysis (FP&A) Foundations',
+      issuer: 'LinkedIn Learning',
+      date: 'Nov 24, 2026 · 3h',
+      summary:
+        'Focused on core FP&A workflows across financial planning, financial analysis, and budget management.',
+      credentialUrl: 'https://drive.google.com/file/d/1k9jP6IyFeyRtu8CkLwAeqwdnWhUCm4MK/view',
     },
   ] satisfies CertificationItem[],
 

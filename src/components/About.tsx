@@ -17,7 +17,7 @@ export function About() {
             <span className="eyebrow-num">01</span>
             <span>About</span>
           </span>
-          <h2 className="section-title">Commerce Foundations, Financial Consulting &amp; Strategy</h2>
+          <h2 className="section-title">Beyond Numbers: Thinking, Analysing &amp; Strategising</h2>
           <p className="section-subtitle">
             Academic perspective, strategic mindset, and commitment to continuous corporate learning.
           </p>

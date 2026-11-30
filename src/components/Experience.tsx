@@ -1,4 +1,4 @@
-import { Award, Briefcase, Compass } from 'lucide-react';
+import { Award, Briefcase, Compass, ExternalLink } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import { useReveal } from '../hooks/useReveal';
 
@@ -24,8 +24,10 @@ export function Experience() {
         </div>
 
         <div className="credentials-grid">
-          <div>
-            <h3 className="sub-block-title">Industry Exposure</h3>
+          <div className="cert-column">
+            <h3 className="sub-block-title" style={{ marginBottom: 0 }}>
+              Industry Exposure
+            </h3>
             {portfolioData.experience.map((exp) => (
               <article key={exp.id} className="exp-card glass">
                 <div className="exp-head">
@@ -55,10 +57,26 @@ export function Experience() {
                 </div>
               </article>
             ))}
+
+            <article className="mba-note-card glass-subtle">
+              <div className="skill-card-head">
+                <span className="skill-icon-wrap neu-raised-sm" aria-hidden="true">
+                  <Compass size={18} />
+                </span>
+                <h4 className="skill-card-title" style={{ fontSize: 'var(--text-base)' }}>
+                  Professional Approach
+                </h4>
+              </div>
+              <p className="project-desc">
+                As an MBA student transitioning from Commerce into consulting and corporate finance, I value structured thinking, thorough preparation, and clear collaboration across diverse teams.
+              </p>
+            </article>
           </div>
 
           <div className="cert-column">
-            <h3 className="sub-block-title">Certifications</h3>
+            <h3 className="sub-block-title" style={{ marginBottom: 0 }}>
+              Certifications
+            </h3>
             <div className="cert-list" style={{ marginTop: 0 }}>
               {portfolioData.certifications.map((cert) => (
                 <article key={cert.id} className="cert-card-rich glass">
@@ -74,23 +92,22 @@ export function Experience() {
                     {cert.issuer}
                   </p>
                   <p className="cert-summary">{cert.summary}</p>
+                  {cert.credentialUrl && (
+                    <div className="cert-card-actions">
+                      <a
+                        href={cert.credentialUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn btn-secondary btn-sm"
+                      >
+                        View Certificate
+                        <ExternalLink size={13} />
+                      </a>
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
-
-            <article className="mba-note-card glass-subtle">
-              <div className="skill-card-head">
-                <span className="skill-icon-wrap neu-raised-sm" aria-hidden="true">
-                  <Compass size={18} />
-                </span>
-                <h4 className="skill-card-title" style={{ fontSize: 'var(--text-base)' }}>
-                  Professional Approach
-                </h4>
-              </div>
-              <p className="project-desc">
-                As an MBA student transitioning from Commerce into consulting and corporate finance, I value structured thinking, thorough preparation, and clear collaboration across diverse teams.
-              </p>
-            </article>
           </div>
         </div>
       </div>

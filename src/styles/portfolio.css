@@ -1164,6 +1164,12 @@ button {
   color: var(--text-secondary);
 }
 
+.cert-card-actions {
+  margin-top: 0.55rem;
+  display: flex;
+  align-items: center;
+}
+
 .mba-note-card {
   border-radius: var(--radius-md);
   padding: var(--space-5);
